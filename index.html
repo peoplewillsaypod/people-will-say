@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>People Will Say</title>
+<meta name="description" content="The news people are posting, grievances and weather from Oklahoma, read by AI voices. Comedy and opinion.">
+<meta property="og:title" content="People Will Say">
+<meta property="og:description" content="The news people are posting, grievances and weather from Oklahoma, read by AI voices. Comedy and opinion.">
+<meta property="og:image" content="https://peoplewillsaypod.github.io/people-will-say/cover.jpg">
+<link rel="alternate" type="application/rss+xml" title="People Will Say" href="https://peoplewillsaypod.github.io/people-will-say/feed.xml">
+<link rel="icon" href="cover.jpg">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--red:#c4141b;--paper:#efe2c9;--light:#f6ecd8;--ink:#000;--muted:#4f432e;--head:'Archivo Black','Arial Black',sans-serif}
+*{box-sizing:border-box;margin:0}
+html{background:var(--paper)}
+body{font:400 17px/1.3 Archivo,-apple-system,sans-serif;color:var(--ink);padding-bottom:150px;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.col{max-width:760px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--head);font-weight:400;line-height:.92;text-wrap:balance}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+
+header{background:var(--red);color:var(--light);padding:24px 0 0}
+.tear{height:80px;margin-top:-1px;background:url(tear.png) center bottom / max(100%,1100px) 100% no-repeat,linear-gradient(var(--red) 85%,var(--paper) 85%)}
+header .col{display:grid;grid-template-columns:320px 1fr;gap:28px;align-items:start}
+header img{width:320px;height:320px;border-radius:14px;box-shadow:0 18px 36px rgba(60,0,0,.45)}
+h1{font-size:clamp(40px,7vw,64px);letter-spacing:-.02em;text-transform:uppercase}
+h2,h3{text-transform:uppercase}
+header p{margin:8px 0 14px;max-width:34ch;line-height:1.3}
+header h1{margin-top:-.1em;line-height:.9}
+.follow{display:flex;flex-wrap:wrap;gap:7px}
+.follow a,.follow button{font:600 13px/1 Archivo,sans-serif;padding:9px 11px;border-radius:7px;border:2px solid var(--light);background:none;color:var(--light);text-decoration:none;cursor:pointer}
+.follow a:hover,.follow button:hover{background:var(--light);color:var(--red)}
+
+.episode{padding-top:0;margin-top:-8px;position:relative}
+h2{font-size:clamp(28px,5vw,40px)}
+.episode p{margin-top:2px;max-width:60ch}
+.episode .when{color:var(--muted);font-size:15px}
+
+h3{font-size:18px;margin:18px 0 2px;padding-bottom:4px;border-bottom:3px solid var(--ink)}
+ol{list-style:none;padding:0}
+li{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;padding:5px 8px;margin:0 -8px;border-radius:8px;border-bottom:1px solid rgba(0,0,0,.14)}
+li img{width:64px;height:64px;border-radius:6px;display:block}
+li button{all:unset;cursor:pointer;display:block}
+li button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+li b{display:block;font-weight:600;font-size:17px;line-height:1.1}
+li span{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+li .source{font-size:14px;font-weight:600}
+li:hover{background:rgba(255,255,255,.4)}
+li.on{background:var(--ink);color:var(--light);border-color:transparent}
+li.on span{color:var(--light)}
+
+summary{cursor:pointer;font-weight:600;width:max-content;padding:6px 0}
+footer{margin-top:30px;font-size:14px;color:var(--muted)}
+footer ul{padding-left:18px;margin-top:6px}
+footer li{display:list-item;padding:0;margin:0;border:0}
+footer li:hover{background:none}
+.more{list-style:none;padding:0}
+.more li{display:block;margin:0;padding:6px 0}
+.more a{font-weight:600}
+
+.zoom,#artbtn{all:unset;cursor:zoom-in;display:block}
+dialog{border:0;padding:0;background:none;max-width:none;max-height:none;margin:auto;cursor:zoom-out}
+dialog::backdrop{background:rgba(0,0,0,.85)}
+dialog img{display:block;width:min(80vw,70vh,360px);height:auto;border-radius:12px}
+dialog p{color:var(--light);font-weight:600;text-align:center;padding-top:10px}
+.network{display:block;width:210px;height:auto;margin-top:22px}
+.player{position:fixed;left:0;right:0;bottom:0;background:var(--ink);color:var(--light);padding:12px 0 calc(12px + env(safe-area-inset-bottom))}
+.player .col{display:grid;grid-template-columns:52px 1fr;gap:4px 14px;align-items:center}
+.player img{width:52px;height:52px;border-radius:6px}
+#now{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.keys{grid-column:1/-1;display:flex;align-items:center;gap:10px;font-size:13px;font-variant-numeric:tabular-nums}
+.keys button{font:600 14px/1 Archivo,sans-serif;color:var(--light);background:none;border:0;min-width:40px;height:40px;cursor:pointer;border-radius:8px}
+.keys #play{width:48px;height:48px;border-radius:50%;background:var(--red);display:grid;place-items:center;flex:none}
+#play svg{width:20px;height:20px;fill:var(--light)}
+#seek{flex:1;min-width:0;accent-color:var(--red)}
+audio{width:100%}
+
+@media (max-width:700px){
+  header{padding-top:28px}
+  header .col{grid-template-columns:1fr;gap:16px}
+  header img{width:100%;height:auto;aspect-ratio:1}
+  li{grid-template-columns:56px 1fr auto;gap:10px}
+  li img{width:56px;height:56px}
+  .tear{height:60px}
+  li b{font-size:16px}
+  #left{display:none}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="col">
+    <img src="cover-web.jpg" alt="People Will Say cover: torn red and cream poster" width="280" height="280">
+    <div class="words">
+      <h1>People Will Say</h1>
+      <p>The news people are posting, grievances and weather from Oklahoma, read by AI voices. Comedy and opinion.</p>
+      <div class="follow">
+        <a href="podcast://peoplewillsaypod.github.io/people-will-say/feed.xml">Apple Podcasts</a>
+        <a href="overcast://x-callback-url/add?url=https%3A%2F%2Fpeoplewillsaypod.github.io%2Fpeople-will-say%2Ffeed.xml">Overcast</a>
+        <a href="pktc://subscribe/peoplewillsaypod.github.io/people-will-say/feed.xml">Pocket Casts</a>
+        <a href="castros://subscribe/peoplewillsaypod.github.io/people-will-say/feed.xml">Castro</a>
+        <a href="https://antennapod.org/deeplink/subscribe?url=https%3A%2F%2Fpeoplewillsaypod.github.io%2Fpeople-will-say%2Ffeed.xml&amp;title=People%20Will%20Say">AntennaPod</a>
+        <button type="button" id="copy" data-feed="https://peoplewillsaypod.github.io/people-will-say/feed.xml">Copy feed address</button>
+      </div>
+    </div>
+  </div>
+</header>
+<div class="tear" role="presentation"></div>
+
+<main class="col">
+  <section class="episode">
+    <h2>Thaw and a Bucket</h2>
+    <p class="when">December 14, 2026, 7 minutes</p>
+    <p>The morning&#x27;s posts, grievances and weather, read by people who do not exist. The voices are AI.</p>
+  </section>
+  <ol>
+<li data-start="0.00"><button type="button" class="zoom" aria-label="Show picture: Thaw and a Bucket"><img src="art/001/00.jpg" alt="" width="64" height="64" loading="lazy"></button><button type="button" class="jump"><b>Thaw and a Bucket</b><span>0:00</span></button><i></i></li>
+</ol><h3>Top Stories</h3><ol>
+<li data-start="8.19"><button type="button" class="zoom" aria-label="Show picture: ICE Plane"><img src="art/001/01.jpg" alt="" width="64" height="64" loading="lazy"></button><button type="button" class="jump"><b>ICE Plane</b><span>0:08</span></button><a class="source" href="https://prospect.org/2026/12/13/deportees-stage-standoff-trapped-ice-plane-second-time-chile-argentina/" target="_blank" rel="noopener">Source</a></li>
+</ol><h3>Developing</h3><ol>
+<li data-start="30.06"><button type="button" class="zoom" aria-label="Show picture: Police Force Quits"><img src="art/001/02.jpg" alt="" width="64" height="64" loading="lazy"></button><button type="button" class="jump"><b>Police Force Quits</b><span>0:30</span></button><a class="source" href="https://www.kcra.com/article/police-department-resigns-controversial-traffic-stop/74686673" target="_blank" rel="noopener">Source</a></li>
+<li data-start="49.76"><button type="button" class="zoom" aria-label="Show picture: Meta Outage"><img src="art/001/03.jpg" alt="" width="64" height="64" loading="lazy"></button><button type="button" class="jump"><b>Meta Outage</b><span>0:49</span></button><a class="source" href="https://bsky.app/profile/did:plc:t46sqvutibvsmjgwn6r6izve/post/3n4m6me64hs2p" target="_blank" rel="noopener">Source</a></li>
+</ol><h3>Local</h3><ol>
+<li data-start="59.44"><button type="button" class="zoom" aria-label="Show picture: Medicaid Work Rules"><img src="art/001/04.jpg" alt="" width="64" height="64" loading="lazy"></button><button type="button" class="jump"><b>Medicaid Work Rules</b><span>0:59</span></button><a class="source" href="https://bsky.app/profile/did:plc:xgiwtxbtt6xc7low5vdz7dq4/post/3n4lyodpmok2q" target="_blank" rel="noopener">Source</a></li>
+<li data-start="74.56"><button type="button" class="zoom" aria-label="Show picture: Lankford Missile"><img src="art/001/05.jpg" alt="" width="64" height="64" loading="lazy"></button><button type="button" class="jump"><b>Lankford Missile</b><span>1:14</span></button><a class="source" href="https://buff.ly/HCBJ2Sl" target="_blank" rel="noopener">Source</a></li>
+<li data-start="89.82"><button type="button" class="zoom" aria-label="Show picture: Wastewater"><img src="art/001/06.jpg" alt="" width="64" height="64" loading="lazy"></button><button type="button" class="jump"><b>Wastewater</b><span>1:29</span></button><a class="source" href="https://www.propublica.org/article/oklahoma-oil-gas-wells-pollution-purge-risk-map?utm_source=bluesky&amp;utm_medium=social&amp;utm_campaign=propublica-bsky" target="_blank" rel="noopener">Source</a></li>
+</ol><h3>Weather</h3><ol>
+<li data-start="107.22"><button type="button" class="zoom" aria-label="Show picture: Week Ahead"><img src="art/001/07.jpg" alt="" width="64" height="64" loading="lazy"></button><button type="button" class="jump"><b>Week Ahead</b><span>1:47</span></button><a class="source" href="https://www.weather.gov/tsa/" target="_blank" rel="noopener">Source</a></li>
+</ol><h3>Money and Work</h3><ol>
+<li data-start="125.72"><button type="button" class="zoom" aria-label="Show picture: Vietnam and the Tower"><img src="art/001/08.jpg" alt="" width="64" height="64" loading="lazy"></button><button type="button" class="jump"><b>Vietnam and the Tower</b><span>2:05</span></button><a class="source" href="https://nypost.com/2026/12/12/world-news/trump-to-sign-vietnam-trade-deal-at-miami-g20-summit-after-trump-tower-announcement/" target="_blank" rel="noopener">Source</a></li>
+<li data-start="141.41"><button type="button" class="zoom" aria-label="Show picture: Pregnancy Firing"><img src="art/001/09.jpg" alt="" width="64" height="64" loading="lazy"></button><button type="button" class="jump"><b>Pregnancy Firing</b><span>2:21</span></button><a class="source" href="https://www.nytimes.com/2026/12/09/us/politics/trump-women-pregnant.html" target="_blank" rel="noopener">Source</a></li>
+</ol><h3>Schools</h3><ol>
+<li data-start="153.33"><button type="button" class="zoom" aria-label="Show picture: Doritos Gun"><img src="art/001/10.jpg" alt="" width="64" height="64" loading="lazy"></button><button type="button" class="jump"><b>Doritos Gun</b><span>2:33</span></button><a class="source" href="https://www.washingtonpost.com/dc-md-va/2026/12/13/students-who-were-handcuffed-sue-after-ai-tool-flagged-doritos-gun/" target="_blank" rel="noopener">Source</a></li>
+<li data-start="167.27"><button type="button" class="zoom" aria-label="Show picture: Mariachi Student"><img src="art/001/11.jpg" alt="" width="64" height="64" loading="lazy"></button><button type="button" class="jump"><b>Mariachi Student</b><span>2:47</span></button><a class="source" href="https://bsky.app/profile/did:plc:k4jt6heuiamymgi46yeuxtpt/post/3n4ltqskuhh2j" target="_blank" rel="noopener">Source</a></li>
+<li data-start="176.10"><button type="button" class="zoom" aria-label="Show picture: School Panic"><img src="art/001/12.jpg" alt="" width="64" height="64" loading="lazy"></button><button type="button" class="jump"><b>School Panic</b><span>2:56</span></button><a class="source" href="https://bsky.app/profile/did:plc:kza7trk4ppqg7kewe6ba42zt/post/3n4igwysul227" target="_blank" rel="noopener">Source</a></li>
+</ol><h3>Tech and AI</h3><ol>
+<li data-start="191.92"><button type="button" class="zoom" aria-label="Show picture: AI Faking Data"><img src="art/001/13.jpg" alt="" width="64" height="64" loading="lazy"></button><button type="button" class="jump"><b>AI Faking Data</b><span>3:11</span></button><a class="source" href="https://runtimewire.com/article/fred-hutch-researcher-accuses-openai-s-gpt-6-3-astra-of-passing-off-synthetic" target="_blank" rel="noopener">Source</a></li>
+</ol><h3>Internet and Memes</h3><ol>
+<li data-start="209.82"><button type="button" class="zoom" aria-label="Show picture: MultiPail"><img src="art/001/14.jpg" alt="" width="64" height="64" loading="lazy"></button><button type="button" class="jump"><b>MultiPail</b><span>3:29</span></button><a class="source" href="https://paintlifesupply.com/products/multipail-paint-bucket?variant=42275788619831&amp;country=US&amp;currency=USD&amp;utm_medium=product_sync&amp;utm_source=google&amp;utm_content=sag_organic&amp;utm_campaign=sag_organic&amp;utm_source=google&amp;utm_medium=ppc&amp;utm_campaign=20590462685&amp;utm_term=&amp;utm_content=&amp;keyword=&amp;matchtype=&amp;tracking=&amp;placement=&amp;device=c&amp;gad_source=1&amp;gad_campaignid=17518489145&amp;gbraid=0AAAAADwwvuSYmGDCzhwTSZNSI5Ja5NhfF&amp;gclid=Cj0KCQiAofnYBhCxARIsANRuMWtIj5Ce7H_orxvM6awWeKZ4KRaZiwak-Sq7L54wRMPsK5CSPZPJqXEaAij9EALw_wcB" target="_blank" rel="noopener">Source</a></li>
+</ol><h3>Health</h3><ol>
+<li data-start="222.91"><button type="button" class="zoom" aria-label="Show picture: Measles Death"><img src="art/001/15.jpg" alt="" width="64" height="64" loading="lazy"></button><button type="button" class="jump"><b>Measles Death</b><span>3:42</span></button><a class="source" href="https://www.wyso.org/health/2026-12-13/17-year-old-is-ohios-first-measles-related-death-in-decades" target="_blank" rel="noopener">Source</a></li>
+<li data-start="235.88"><button type="button" class="zoom" aria-label="Show picture: Misinformation System"><img src="art/001/16.jpg" alt="" width="64" height="64" loading="lazy"></button><button type="button" class="jump"><b>Misinformation System</b><span>3:55</span></button><a class="source" href="https://www.propublica.org/article/health-misinformation-spread-cdc-hhs-trump?utm_campaign=propublica-sprout&amp;utm_content=1797206407&amp;utm_medium=social&amp;utm_source=bluesky" target="_blank" rel="noopener">Source</a></li>
+</ol><h3>Movies</h3><ol>
+<li data-start="246.08"><button type="button" class="zoom" aria-label="Show picture: Buscemi"><img src="art/001/17.jpg" alt="" width="64" height="64" loading="lazy"></button><button type="button" class="jump"><b>Buscemi</b><span>4:06</span></button><a class="source" href="https://bsky.app/profile/did:plc:ndnnx5tn72zi5e7ejb4u3fwa/post/3n4jc4nvssk2m" target="_blank" rel="noopener">Source</a></li>
+<li data-start="258.19"><button type="button" class="zoom" aria-label="Show picture: Dick Van Dyke"><img src="art/001/18.jpg" alt="" width="64" height="64" loading="lazy"></button><button type="button" class="jump"><b>Dick Van Dyke</b><span>4:18</span></button><a class="source" href="https://bsky.app/profile/did:plc:vfz4baec75chj2nyggrgg6ve/post/3n4lg7jpxbs2k" target="_blank" rel="noopener">Source</a></li>
+<li data-start="272.94"><button type="button" class="zoom" aria-label="Show picture: AI Movie"><img src="art/001/19.jpg" alt="" width="64" height="64" loading="lazy"></button><button type="button" class="jump"><b>AI Movie</b><span>4:32</span></button><a class="source" href="https://www.indiewire.com/criticism/movies/gods-dont-give-gifts-ai-movie-review-1235234403/" target="_blank" rel="noopener">Source</a></li>
+</ol><h3>TV</h3><ol>
+<li data-start="288.18"><button type="button" class="zoom" aria-label="Show picture: Gilded Age Hats"><img src="art/001/20.jpg" alt="" width="64" height="64" loading="lazy"></button><button type="button" class="jump"><b>Gilded Age Hats</b><span>4:48</span></button><a class="source" href="https://www.mcsweeneys.net/articles/im-the-hat-designer-for-hbos-the-gilded-age-and-i-can-do-whatever-the-fuck-i-want" target="_blank" rel="noopener">Source</a></li>
+</ol><h3>Music</h3><ol>
+<li data-start="300.12"><button type="button" class="zoom" aria-label="Show picture: Asyncritus"><img src="art/001/21.jpg" alt="" width="64" height="64" loading="lazy"></button><button type="button" class="jump"><b>Asyncritus</b><span>5:00</span></button><a class="source" href="https://www.youtube.com/watch?v=B0-b88vtOc8" target="_blank" rel="noopener">Source</a></li>
+<li data-start="314.58"><button type="button" class="zoom" aria-label="Show picture: Rodrigo&#x27;s Big Year"><img src="art/001/22.jpg" alt="" width="64" height="64" loading="lazy"></button><button type="button" class="jump"><b>Rodrigo&#x27;s Big Year</b><span>5:14</span></button><a class="source" href="https://bsky.app/profile/did:plc:shekpqvzdhovhoxkqkb4vj7f/post/3n4lmgvizps2q" target="_blank" rel="noopener">Source</a></li>
+</ol><h3>Recipes</h3><ol>
+<li data-start="327.02"><button type="button" class="zoom" aria-label="Show picture: Furikake Chex"><img src="art/001/23.jpg" alt="" width="64" height="64" loading="lazy"></button><button type="button" class="jump"><b>Furikake Chex</b><span>5:27</span></button><a class="source" href="https://www.food.com/recipe/steves-often-copied-never-duplicated-furikake-chex-mix-360282" target="_blank" rel="noopener">Source</a></li>
+</ol><h3>For The People</h3><ol>
+<li data-start="337.99"><button type="button" class="zoom" aria-label="Show picture: BeSeen Machine"><img src="art/001/24.jpg" alt="" width="64" height="64" loading="lazy"></button><button type="button" class="jump"><b>BeSeen Machine</b><span>5:37</span></button><a class="source" href="https://www.bhmovement.org/" target="_blank" rel="noopener">Source</a></li>
+</ol><h3>This Day</h3><ol>
+<li data-start="358.00"><button type="button" class="zoom" aria-label="Show picture: Van Dyke at 101"><img src="art/001/25.jpg" alt="" width="64" height="64" loading="lazy"></button><button type="button" class="jump"><b>Van Dyke at 101</b><span>5:58</span></button><a class="source" href="https://bsky.app/profile/did:plc:hu6tdnbl7o7wvlltgrjqliub/post/3n4l3mcp5f22x" target="_blank" rel="noopener">Source</a></li>
+<li data-start="365.35"><button type="button" class="zoom" aria-label="Show picture: The Shoes"><img src="art/001/26.jpg" alt="" width="64" height="64" loading="lazy"></button><button type="button" class="jump"><b>The Shoes</b><span>6:05</span></button><a class="source" href="https://bsky.app/profile/did:plc:cyyd366g3hrxp5rynixm2mm3/post/3n4lkbuctu22r" target="_blank" rel="noopener">Source</a></li>
+</ol><h3>Passings</h3><ol>
+<li data-start="372.72"><button type="button" class="zoom" aria-label="Show picture: Lee Majors"><img src="art/001/27.jpg" alt="" width="64" height="64" loading="lazy"></button><button type="button" class="jump"><b>Lee Majors</b><span>6:12</span></button><a class="source" href="https://bsky.app/profile/did:plc:4346ggm37cztthfhreztespj/post/3n4lzk7gnrk2l" target="_blank" rel="noopener">Source</a></li>
+<li data-start="384.79"><button type="button" class="zoom" aria-label="Show picture: Solange Alexandre"><img src="art/001/28.jpg" alt="" width="64" height="64" loading="lazy"></button><button type="button" class="jump"><b>Solange Alexandre</b><span>6:24</span></button><a class="source" href="https://www.nytimes.com/2026/12/08/world/europe/solange-alexandre-dead.html?unlocked_article_code=1.XlE.UhY_.93H-s_wY5OzV&amp;smid=nytcore-ios-share" target="_blank" rel="noopener">Source</a></li>
+</ol><h3>And Finally</h3><ol>
+<li data-start="396.61"><button type="button" class="zoom" aria-label="Show picture: War on Christmas"><img src="art/001/29.jpg" alt="" width="64" height="64" loading="lazy"></button><button type="button" class="jump"><b>War on Christmas</b><span>6:36</span></button><a class="source" href="https://bsky.app/profile/did:plc:vc7f4oafdgxsihk4cry2xpze/post/3n4lesh7gks26" target="_blank" rel="noopener">Source</a></li>
+</ol><h3>Holiday</h3><ol>
+<li data-start="407.83"><button type="button" class="zoom" aria-label="Show picture: Christmas Party"><img src="art/001/30.jpg" alt="" width="64" height="64" loading="lazy"></button><button type="button" class="jump"><b>Christmas Party</b><span>6:47</span></button><a class="source" href="https://bsky.app/profile/did:plc:zzfwzjxdhnb5bo4fjxztzfbd/post/3n4l2ayyfmc2e" target="_blank" rel="noopener">Source</a></li>
+</ol><ol>
+<li data-start="427.63"><button type="button" class="zoom" aria-label="Show picture: Goodbye"><img src="art/001/31.jpg" alt="" width="64" height="64" loading="lazy"></button><button type="button" class="jump"><b>Goodbye</b><span>7:07</span></button><i></i></li></ol>
+  
+  <footer>
+    <details><summary>Photo credits</summary><p>Wikimedia photos, cropped and framed:</p><ul><li>Meta outage: Pi.1415926535, CC BY-SA 3.0, Wikimedia Commons</li><li>Medicaid work rules: w_lemay, CC BY-SA 2.0, Wikimedia Commons</li><li>Week ahead: Janice Waltzer, CC BY 2.0, Wikimedia Commons</li><li>School panic: Webster School basement, Public domain, Wikimedia Commons</li><li>Measles death: NIAID, CC BY 2.0, Wikimedia Commons</li><li>Lee Majors: Super Festivals from Ft. Lauderdale, USA, CC BY 2.0, Wikimedia Commons</li><li>Christmas party: Carl Albert Research and Studies Center, Congressional Colle, CC BY-SA 4.0, Wikimedia Commons</li></ul></details>
+    <p><a href="feed.xml">RSS feed</a></p>
+    <svg class="network" viewBox="0 0 910 300" role="img" aria-label="Hearsay Radio Network"><rect x="20" y="20" width="260" height="260" rx="56" fill="#c4141b"/><g fill="none" stroke="#efe2c9" stroke-linecap="round" stroke-linejoin="round"><path stroke-width="26" d="M92 128 C92 78 125 58 160 58 C200 58 226 90 226 128 C226 172 190 180 180 206 C172 230 158 248 130 244 C112 241 102 228 100 212"/><path stroke-width="20" d="M126 128 C126 104 142 92 160 92 C180 92 194 108 194 128 C194 148 170 152 162 166 C156 178 140 180 134 170"/></g><text x="316" y="170" font-family="Archivo Black" font-size="112" letter-spacing="-4" fill="#000">HEARSAY</text><text x="320" y="220" font-family="Archivo" font-weight="700" font-size="56" fill="#c4141b">RADIO NETWORK</text></svg>
+  </footer>
+</main>
+
+<dialog id="viewer"><img id="bigimg" alt=""><p id="bigname"></p></dialog>
+
+<div class="player" hidden>
+  <div class="col">
+    <button type="button" id="artbtn" aria-label="Show picture"><img id="art" src="art/001/00.jpg" alt=""></button>
+    <div id="now">Thaw and a Bucket</div>
+    <div class="keys">
+      <button type="button" id="play" aria-label="Play"></button>
+      <button type="button" data-skip="-15" aria-label="Back 15 seconds">−15</button>
+      <button type="button" data-skip="30" aria-label="Forward 30 seconds">+30</button>
+      <span id="at">0:00</span>
+      <input type="range" id="seek" min="0" max="437" value="0" step="1" aria-label="Position">
+      <span id="left">7:17</span>
+      <button type="button" id="speed" aria-label="Playback speed">1×</button>
+    </div>
+  </div>
+</div>
+<div class="col"><audio id="audio" controls preload="metadata" src="audio/pws001.mp3"></audio></div>
+
+<script>
+const a = document.getElementById('audio'), $ = id => document.getElementById(id);
+const rows = [...document.querySelectorAll('li[data-start]')];
+const PLAY = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2l13 8-13 8z"/></svg>';
+const PAUSE = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2h4v16H4zM12 2h4v16h-4z"/></svg>';
+const clock = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+document.querySelector('.player').hidden = false;
+a.controls = false;
+$('play').innerHTML = PLAY;
+$('play').onclick = () => a.paused ? a.play() : a.pause();
+a.onplay = () => { $('play').innerHTML = PAUSE; $('play').setAttribute('aria-label', 'Pause'); };
+a.onpause = () => { $('play').innerHTML = PLAY; $('play').setAttribute('aria-label', 'Play'); };
+document.querySelectorAll('[data-skip]').forEach(b => b.onclick = () => a.currentTime += +b.dataset.skip);
+$('seek').oninput = e => a.currentTime = +e.target.value;
+$('speed').onclick = () => { a.playbackRate = {1: 1.25, 1.25: 1.5, 1.5: 2, 2: 1}[a.playbackRate] || 1; $('speed').textContent = a.playbackRate + '×'; };
+let current;
+a.ontimeupdate = () => {
+  $('seek').value = a.currentTime;
+  $('at').textContent = clock(a.currentTime);
+  const row = rows.filter(r => +r.dataset.start <= a.currentTime + .2).pop();
+  if (row === current) return;
+  if (current) current.classList.remove('on');
+  current = row;
+  if (!row) return;
+  row.classList.add('on');
+  $('now').textContent = row.querySelector('b').textContent;
+  $('art').src = row.querySelector('img').getAttribute('src');
+};
+const show = (thumb, name) => { $('bigimg').src = thumb.replace('art/', 'big/'); $('bigimg').alt = name; $('bigname').textContent = name; $('viewer').showModal(); };
+$('viewer').onclick = () => $('viewer').close();
+$('artbtn').onclick = () => show($('art').getAttribute('src'), $('now').textContent);
+rows.forEach(r => r.querySelector('.zoom').onclick = () => show(r.querySelector('img').getAttribute('src'), r.querySelector('b').textContent));
+rows.forEach(r => r.querySelector('.jump').onclick = () => { a.currentTime = +r.dataset.start; a.play(); });
+$('copy').onclick = async e => { await navigator.clipboard.writeText(e.target.dataset.feed); e.target.textContent = 'Copied'; };
+</script>
+</body>
+</html>

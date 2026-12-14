@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+<title>People Will Say</title>
+<link>https://peoplewillsaypod.github.io/people-will-say/</link>
+<atom:link href="https://peoplewillsaypod.github.io/people-will-say/feed.xml" rel="self" type="application/rss+xml"/>
+<language>en-us</language>
+<description>The news people are posting, grievances and weather from Oklahoma, read by AI voices. Comedy and opinion.</description>
+<itunes:author>People Will Say</itunes:author>
+<itunes:owner><itunes:name>People Will Say</itunes:name><itunes:email>peoplewillsaypod@gmail.com</itunes:email></itunes:owner>
+<itunes:image href="https://peoplewillsaypod.github.io/people-will-say/cover.jpg"/>
+<itunes:category text="Comedy"/>
+<itunes:explicit>true</itunes:explicit>
+<itunes:type>episodic</itunes:type>
+
+<item>
+<title>1: Thaw and a Bucket</title>
+<itunes:episode>1</itunes:episode>
+<guid isPermaLink="false">pws001</guid>
+<pubDate>Mon, 14 Dec 2026 14:43:29 -0000</pubDate>
+<enclosure url="https://peoplewillsaypod.github.io/people-will-say/audio/pws001.mp3" length="21141744" type="audio/mpeg"/>
+<itunes:duration>00:07:17</itunes:duration>
+<itunes:subtitle>The morning&#x27;s posts, grievances and weather, read by people who do not exist.</itunes:subtitle>
+<itunes:explicit>true</itunes:explicit>
+<description><![CDATA[<p>The morning&#x27;s posts, grievances and weather, read by people who do not exist. The voices are AI.</p>
+<ul>
+<li>Top Stories:
+<ul>
+<li><a href="https://prospect.org/2026/12/13/deportees-stage-standoff-trapped-ice-plane-second-time-chile-argentina/">ICE plane</a></li>
+</ul></li>
+<li>Developing:
+<ul>
+<li><a href="https://www.kcra.com/article/police-department-resigns-controversial-traffic-stop/74686673">Police force quits</a></li>
+<li><a href="https://bsky.app/profile/did:plc:t46sqvutibvsmjgwn6r6izve/post/3n4m6me64hs2p">Meta outage</a></li>
+</ul></li>
+<li>Local:
+<ul>
+<li><a href="https://bsky.app/profile/did:plc:xgiwtxbtt6xc7low5vdz7dq4/post/3n4lyodpmok2q">Medicaid work rules</a></li>
+<li><a href="https://buff.ly/HCBJ2Sl">Lankford missile</a></li>
+<li><a href="https://www.propublica.org/article/oklahoma-oil-gas-wells-pollution-purge-risk-map">Wastewater</a></li>
+</ul></li>
+<li>Weather:
+<ul>
+<li><a href="https://www.weather.gov/tsa/">Week ahead</a></li>
+</ul></li>
+<li>Money and Work:
+<ul>
+<li><a href="https://nypost.com/2026/12/12/world-news/trump-to-sign-vietnam-trade-deal-at-miami-g20-summit-after-trump-tower-announcement/">Vietnam and the tower</a></li>
+<li><a href="https://www.nytimes.com/2026/12/09/us/politics/trump-women-pregnant.html">Pregnancy firing</a></li>
+</ul></li>
+<li>Schools:
+<ul>
+<li><a href="https://www.washingtonpost.com/dc-md-va/2026/12/13/students-who-were-handcuffed-sue-after-ai-tool-flagged-doritos-gun/">Doritos gun</a></li>
+<li><a href="https://bsky.app/profile/did:plc:k4jt6heuiamymgi46yeuxtpt/post/3n4ltqskuhh2j">Mariachi student</a></li>
+<li><a href="https://bsky.app/profile/did:plc:kza7trk4ppqg7kewe6ba42zt/post/3n4igwysul227">School panic</a></li>
+</ul></li>
+<li>Tech and AI:
+<ul>
+<li><a href="https://runtimewire.com/article/fred-hutch-researcher-accuses-openai-s-gpt-6-3-astra-of-passing-off-synthetic">AI faking data</a></li>
+</ul></li>
+<li>Internet and Memes:
+<ul>
+<li><a href="https://paintlifesupply.com/products/multipail-paint-bucket">MultiPail</a></li>
+</ul></li>
+<li>Health:
+<ul>
+<li><a href="https://www.wyso.org/health/2026-12-13/17-year-old-is-ohios-first-measles-related-death-in-decades">Measles death</a></li>
+<li><a href="https://www.propublica.org/article/health-misinformation-spread-cdc-hhs-trump">Misinformation system</a></li>
+</ul></li>
+<li>Movies:
+<ul>
+<li><a href="https://bsky.app/profile/did:plc:ndnnx5tn72zi5e7ejb4u3fwa/post/3n4jc4nvssk2m">Buscemi</a></li>
+<li><a href="https://bsky.app/profile/did:plc:vfz4baec75chj2nyggrgg6ve/post/3n4lg7jpxbs2k">Dick Van Dyke</a></li>
+<li><a href="https://www.indiewire.com/criticism/movies/gods-dont-give-gifts-ai-movie-review-1235234403/">AI movie</a></li>
+</ul></li>
+<li>TV:
+<ul>
+<li><a href="https://www.mcsweeneys.net/articles/im-the-hat-designer-for-hbos-the-gilded-age-and-i-can-do-whatever-the-fuck-i-want">Gilded Age hats</a></li>
+</ul></li>
+<li>Music:
+<ul>
+<li><a href="https://www.youtube.com/watch?v=B0-b88vtOc8">Asyncritus</a></li>
+<li><a href="https://bsky.app/profile/did:plc:shekpqvzdhovhoxkqkb4vj7f/post/3n4lmgvizps2q">Rodrigo&#x27;s big year</a></li>
+</ul></li>
+<li>Recipes:
+<ul>
+<li><a href="https://www.food.com/recipe/steves-often-copied-never-duplicated-furikake-chex-mix-360282">Furikake Chex</a></li>
+</ul></li>
+<li>For The People:
+<ul>
+<li><a href="https://www.bhmovement.org/">BeSeen Machine</a></li>
+</ul></li>
+<li>This Day:
+<ul>
+<li><a href="https://bsky.app/profile/did:plc:hu6tdnbl7o7wvlltgrjqliub/post/3n4l3mcp5f22x">Van Dyke at 101</a></li>
+<li><a href="https://bsky.app/profile/did:plc:cyyd366g3hrxp5rynixm2mm3/post/3n4lkbuctu22r">The shoes</a></li>
+</ul></li>
+<li>Passings:
+<ul>
+<li><a href="https://bsky.app/profile/did:plc:4346ggm37cztthfhreztespj/post/3n4lzk7gnrk2l">Lee Majors</a></li>
+<li><a href="https://www.nytimes.com/2026/12/08/world/europe/solange-alexandre-dead.html">Solange Alexandre</a></li>
+</ul></li>
+<li>And Finally:
+<ul>
+<li><a href="https://bsky.app/profile/did:plc:vc7f4oafdgxsihk4cry2xpze/post/3n4lesh7gks26">War on Christmas</a></li>
+</ul></li>
+<li>Holiday:
+<ul>
+<li><a href="https://bsky.app/profile/did:plc:zzfwzjxdhnb5bo4fjxztzfbd/post/3n4l2ayyfmc2e">Christmas party</a></li>
+</ul></li>
+</ul>
+<p>Wikimedia photos, cropped and framed:</p>
+<ul><li>Meta outage: Pi.1415926535, CC BY-SA 3.0, Wikimedia Commons</li><li>Medicaid work rules: w_lemay, CC BY-SA 2.0, Wikimedia Commons</li><li>Week ahead: Janice Waltzer, CC BY 2.0, Wikimedia Commons</li><li>School panic: Webster School basement, Public domain, Wikimedia Commons</li><li>Measles death: NIAID, CC BY 2.0, Wikimedia Commons</li><li>Lee Majors: Super Festivals from Ft. Lauderdale, USA, CC BY 2.0, Wikimedia Commons</li><li>Christmas party: Carl Albert Research and Studies Center, Congressional Colle, CC BY-SA 4.0, Wikimedia Commons</li></ul>
+]]></description>
+</item>
+</channel>
+</rss>
